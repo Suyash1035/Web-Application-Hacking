@@ -1,5 +1,7 @@
 # Cybersecurity Practical Learning Portfolio
 
+![App Demo]()
+
 A structured, evidence-driven cybersecurity portfolio covering **web application security, vulnerability research, security lab design, and Hack The Box methodology**.
 
 > **Learning-first portfolio:** this repository contains a safe local-lab learning plan, reusable documentation templates, original diagrams, and assessment checklists. It does not claim that a real-world vulnerability has been found, that a company has accepted a report, or that any HTB flag has been captured.
