@@ -8,6 +8,8 @@ A structured, evidence-driven cybersecurity portfolio covering **web application
 
 ## Project tracks
 
+![App Demo](https://github.com/Suyash1035/Web-Application-Hacking/blob/main/Cybersecurity%20Workflow%20Infographic.png)
+
 | Track | What you will build | Evidence of completion |
 |---|---|---|
 | A. Web exploitation lab | A local, intentionally vulnerable web application lesson with progressive challenges | Screenshots, notes, completed challenge matrix, remediation |
