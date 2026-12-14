@@ -1,0 +1,21 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Evidence can contain sensitive information; commit only sanitized examples
+evidence/screenshots/*
+!evidence/screenshots/.gitkeep
+
+# Local notes and generated files
+.DS_Store
+Thumbs.db
+*.log
+*.pcap
+*.pcapng
+__pycache__/
+.venv/
+venv/
