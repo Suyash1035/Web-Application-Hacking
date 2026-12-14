@@ -1,137 +1,82 @@
-# WebSec Lab Path — Practical Web Security & SOC Learning
+# Cybersecurity Practical Learning Portfolio
 
-A beginner-to-intermediate, progressively challenging web application security lab for learning reconnaissance, vulnerability validation, impact analysis, remediation, and professional reporting.
+A structured, evidence-driven cybersecurity portfolio covering **web application security, vulnerability research, security lab design, and Hack The Box methodology**.
 
-> **Safety first:** This repository is designed for systems you own or have explicit written permission to test. The included Docker setup binds services to `127.0.0.1` so they are intended to remain local to your computer. Never scan or test public systems without clear authorization.
+> **Learning-first portfolio:** this repository contains a safe local-lab learning plan, reusable documentation templates, original diagrams, and assessment checklists. It does not claim that a real-world vulnerability has been found, that a company has accepted a report, or that any HTB flag has been captured.
 
-## Project goals
+## Project tracks
 
-By completing this project, you will learn to:
+| Track | What you will build | Evidence of completion |
+|---|---|---|
+| A. Web exploitation lab | A local, intentionally vulnerable web application lesson with progressive challenges | Screenshots, notes, completed challenge matrix, remediation |
+| B. Bug bounty methodology | A repeatable workflow for selecting and testing an explicitly authorized program | Scope review, test log, submitted report ID and final program response (only if obtained) |
+| C. HTB Medium machine | A documented methodology report for an eligible active machine | Your own session evidence, notes, flags redacted from public docs |
+| D. HTB Insane machine | An advanced methodology report after prerequisite skills are demonstrated | Your own session evidence, custom tooling where appropriate, lessons learned |
 
-- Set up an isolated, repeatable web-security practice environment.
-- Map an application's attack surface using browser developer tools and Burp Suite Community.
-- Investigate common OWASP-style weaknesses in a deliberately vulnerable training application.
-- Distinguish an interesting observation from a reproducible security finding.
-- Explain realistic impact without accessing other users' data or disrupting a service.
-- Recommend practical remediation and retest fixes.
-- Produce evidence-based technical reports and a learning post-mortem.
+**Tasks 1, 3 and 6 from the original brief are duplicates** and are consolidated into Track B. Tracks C and D remain separate because their difficulty and reporting requirements differ.
 
-## Lab environment
+## Recommended learning order
 
-- Host: Windows or Linux
-- Virtualization: optional Kali Linux VM
-- Runtime: Docker Desktop or Docker Engine + Compose
-- Browser: Firefox or Chromium
-- Proxy: Burp Suite Community or OWASP ZAP
-- Optional utilities: `curl`, `git`, Python 3
-
-The default Compose file starts OWASP Juice Shop on `http://127.0.0.1:3000`. It is intentionally vulnerable and must remain a local training target.
-
-## Quick start
-
-1. Install Docker Desktop (Windows/macOS) or Docker Engine + Compose (Linux).
-2. Clone this repository:
-   ```bash
-   git clone https://github.com/<your-username>/websec-lab-path.git
-   cd websec-lab-path
-   ```
-3. Start the lab:
-   ```bash
-   docker compose up -d
-   ```
-4. Open `http://127.0.0.1:3000`.
-5. Check container status:
-   ```bash
-   docker compose ps
-   ```
-6. Stop the lab when finished:
-   ```bash
-   docker compose down
-   ```
-
-If port 3000 is already in use, change the host-side port in `compose.yaml` while keeping the host binding as `127.0.0.1`.
-
-## Learning path
-
-| Stage | Lab | Main skill | Evidence / outcome |
-|---|---|---|---|
-| 0 | Environment & rules | Isolation, scope, note-taking | Working local lab + scope sheet |
-| 1 | Reconnaissance | Mapping routes and technologies | Attack-surface inventory |
-| 2 | Authentication | Session and login analysis | Authentication test matrix |
-| 3 | Access control | Object-level authorization | Access-control test matrix |
-| 4 | Injection concepts | Input handling and query behavior | Safe reproduction notes |
-| 5 | Cross-site scripting | Context and output encoding | Browser evidence + fix |
-| 6 | API security | API routes, methods, authorization | API inventory |
-| 7 | File handling | Upload validation and storage | File-handling review |
-| 8 | Reporting & retest | Severity, remediation, verification | Final report + retest record |
-
-See `labs/` for challenge briefs and `docs/` for the methodology.
+1. Complete Track A in a local, isolated lab.
+2. Practice the same methodology against intentionally vulnerable training targets.
+3. Begin Track B only after reading and recording the exact scope and rules of an active disclosure program.
+4. Attempt an eligible HTB Medium machine.
+5. Attempt an Insane machine only after building confidence with enumeration, exploit analysis, scripting and privilege escalation.
 
 ## Repository map
 
 ```text
-websec-lab-path/
+.
 ├── README.md
-├── compose.yaml
-├── .gitignore
-├── LICENSE
+├── START-HERE.md
 ├── docs/
-│   ├── learning-roadmap.md
-│   ├── rules-of-engagement.md
-│   ├── testing-methodology.md
+│   ├── project-roadmap.md
+│   ├── safety-and-scope.md
+│   ├── lab-design.md
 │   └── evidence-standard.md
 ├── labs/
-│   ├── 00-environment.md
-│   ├── 01-reconnaissance.md
-│   ├── 02-authentication.md
-│   ├── 03-access-control.md
-│   ├── 04-injection.md
-│   ├── 05-xss.md
-│   ├── 06-api-security.md
-│   ├── 07-file-handling.md
-│   └── 08-report-and-retest.md
+│   ├── web-exploitation/
+│   └── linux-privilege-escalation/
 ├── reports/
-│   ├── finding-template.md
-│   └── final-project-report-template.md
-├── evidence/
-│   └── screenshots/
-└── scripts/
-    ├── check-prerequisites.sh
-    └── lab-status.sh
+│   ├── bug-bounty/
+│   └── htb/
+├── templates/
+│   ├── bug-bounty-report.md
+│   ├── htb-writeup-private.md
+│   ├── post-mortem.md
+│   └── test-log.csv
+├── scripts/
+│   └── local_http_headers_audit.py
+├── assets/
+│   ├── diagrams/
+│   └── tool-logos/
+└── evidence/
+    └── screenshots/
 ```
 
-## How to use each challenge
+## Quick start
 
-1. Read the objective and rules before testing.
-2. Write a hypothesis before trying a test.
-3. Capture a baseline request/response.
-4. Change one variable at a time.
-5. Record the result, including negative results.
-6. Stop when you have enough evidence to demonstrate the issue safely.
-7. Explain the root cause and propose a fix.
-8. Retest after applying or simulating the fix where possible.
+1. Read [`START-HERE.md`](START-HERE.md).
+2. Read [`docs/safety-and-scope.md`](docs/safety-and-scope.md) before testing anything.
+3. Follow [`docs/lab-design.md`](docs/lab-design.md) to build the local learning environment.
+4. Keep original notes and screenshots in `evidence/`.
+5. Use the report templates. Clearly distinguish **observed facts**, **hypotheses**, and **confirmed findings**.
 
-Hints are intentionally progressive. Do not jump straight to a solution: try the challenge, record your reasoning, then consult the hint.
+## Tools covered
 
-## Completion criteria
+Kali Linux, Nmap, Burp Suite, OWASP ZAP, Wireshark, Metasploit Framework, Nuclei, ffuf, Subfinder, httpx, Python, Docker/Podman, VirtualBox, Linux, Git and GitHub.
 
-- [ ] Lab starts and stops cleanly.
-- [ ] Scope and safety rules are documented.
-- [ ] All eight learning challenges have notes.
-- [ ] At least three findings or security observations are documented with reproducible evidence (not all observations need to be vulnerabilities).
-- [ ] At least two remediation recommendations are validated or explained with a retest plan.
-- [ ] Final report and lessons-learned section are complete.
-- [ ] Screenshots contain no passwords, tokens, personal data, or unrelated user information.
+Tool logo reference: [`assets/tool-logos/README.md`](assets/tool-logos/README.md). The included contact sheet is an original text-based reference graphic, not a reproduction of official trademarks. Use official brand assets only under their respective terms.
 
-## Important distinction
+## Important limitations
 
-This is a **self-built learning lab**, not a claim that a real company accepted a bug bounty report, that a TryHackMe room has been published, or that an HTB flag has been captured. Those outcomes require separate real-world work and evidence. Use the relevant platform's rules and permissions for any external activity.
+- A vulnerability report is successful only when the program confirms it according to its own process. Severity is decided by the program, not by the researcher.
+- A public VDP may accept reports without offering rewards. Read the policy carefully.
+- Do not assume an asset is in scope because it belongs to the same company.
+- HTB machine status, difficulty and write-up eligibility can change. Verify these immediately before starting.
+- Never publish flags, credentials, private program data, customer information, or details prohibited by platform rules.
+- Do not upload secrets, API keys, VPN configuration, private keys, or unredacted sensitive evidence to GitHub.
 
-## References
+## Progress tracker
 
-- OWASP Top 10: https://owasp.org/www-project-top-ten/
-- OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/
-- OWASP Juice Shop: https://owasp.org/www-project-juice-shop/
-- PortSwigger Web Security Academy: https://portswigger.net/web-security
-- Burp Suite Community: https://portswigger.net/burp/communitydownload
-- OWASP ZAP: https://www.zaproxy.org/
+Use the checklist in [`START-HERE.md`](START-HERE.md). Replace placeholders with genuine evidence as you complete each activity.

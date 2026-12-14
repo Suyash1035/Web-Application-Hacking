@@ -1,21 +1,38 @@
-# Secrets and local environment
+# Secrets and local configuration
 .env
 .env.*
-!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.ovpn
+id_rsa*
 secrets/
+credentials/
+tokens/
 
-# Evidence can contain sensitive information; commit only sanitized examples
-evidence/screenshots/*
-!evidence/screenshots/.gitkeep
-
-# Local notes and generated files
-.DS_Store
-Thumbs.db
-*.log
+# Local captures and bulky VM artifacts
 *.pcap
 *.pcapng
+*.vdi
+*.vbox
+*.ova
+*.iso
+*.log
+captures/
+downloads/
+
+# Python
 __pycache__/
+*.py[cod]
 .venv/
 venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evidence that should remain private unless sanitized
+evidence/private/
